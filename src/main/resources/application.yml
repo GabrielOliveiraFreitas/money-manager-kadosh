@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: moneymanager
+
+  profiles:
+    active: production
+
+  # DB Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/moneyManager
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: gabriel123456
+
+  # JPA Configuration
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  # Email Configuration
+  mail:
+    host: smtp-relay.brevo.com
+    port: 587
+    username: 8d42ae001@smtp-brevo.com
+    password: 4gYJp38TKXSAnw1H
+    properties:
+      mail.smtp:
+        auth: true
+        starttls.enable: true
+        from: gabrielumapaz@gmail.com
+        protocol: smtp
+
+# Server Configuration
+server:
+  servlet:
+    context-path: /api/v1.0
+
+jwt:
+  secret: nDdz7yMHZIjanSOb1/4gHU3hDUZOPnjZkO6f6HwrzdA=
+
+money:
+  manager:
+    frontend:
+      url: MONEY_MANAGER_FRONTEND_URL
+
+app:
+  activation:
+    url: MONEY_MANAGER_BACKEND_URL
